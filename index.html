@@ -1,11 +1,168 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto Base Datos 1 Finde</title>
+    <title>Proyecto final - Desarrollo Web</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #24292f;
+            background-color: #f6f8fa;
+        }
+
+        header {
+            padding: 3rem 1rem;
+            color: #ffffff;
+            text-align: center;
+            background-color: #24292f;
+        }
+
+        header h1 {
+            margin: 0 0 0.5rem;
+            font-size: clamp(2rem, 5vw, 3rem);
+        }
+
+        header p {
+            margin: 0;
+            color: #c9d1d9;
+        }
+
+        main {
+            width: min(100% - 2rem, 960px);
+            margin: 2rem auto;
+        }
+
+        .intro {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .commands {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .command {
+            padding: 1.25rem;
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 6px rgba(31, 35, 40, 0.06);
+        }
+
+        .command h2 {
+            margin: 0 0 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .command p {
+            margin: 0;
+            color: #57606a;
+        }
+
+        code {
+            display: block;
+            margin-bottom: 0.75rem;
+            padding: 0.65rem;
+            overflow-x: auto;
+            color: #ffffff;
+            font-family: Consolas, Monaco, monospace;
+            background-color: #24292f;
+            border-radius: 5px;
+        }
+
+        footer {
+            padding: 1.5rem;
+            color: #57606a;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <h1>"Kevin Chávez"</h1>
+    <header>
+        <h1>Proyecto final - Desarrollo Web</h1>
+        <p>Guía rápida de los comandos más usados de Git</p>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Comandos básicos de Git</h2>
+            <p>Esta referencia reúne las instrucciones esenciales para trabajar con repositorios y controlar versiones.</p>
+        </section>
+
+        <section class="commands" aria-label="Lista de comandos de Git">
+            <article class="command">
+                <h2>Iniciar un repositorio</h2>
+                <code>git init</code>
+                <p>Crea un nuevo repositorio de Git en la carpeta actual.</p>
+            </article>
+
+            <article class="command">
+                <h2>Clonar un repositorio</h2>
+                <code>git clone &lt;url&gt;</code>
+                <p>Descarga una copia de un repositorio remoto.</p>
+            </article>
+
+            <article class="command">
+                <h2>Consultar el estado</h2>
+                <code>git status</code>
+                <p>Muestra los archivos modificados, preparados y pendientes.</p>
+            </article>
+
+            <article class="command">
+                <h2>Preparar cambios</h2>
+                <code>git add .</code>
+                <p>Agrega todos los cambios al área de preparación.</p>
+            </article>
+
+            <article class="command">
+                <h2>Guardar cambios</h2>
+                <code>git commit -m "mensaje"</code>
+                <p>Crea un registro de los cambios preparados con una descripción.</p>
+            </article>
+
+            <article class="command">
+                <h2>Ver el historial</h2>
+                <code>git log --oneline</code>
+                <p>Muestra el historial de commits en formato resumido.</p>
+            </article>
+
+            <article class="command">
+                <h2>Trabajar con ramas</h2>
+                <code>git switch -c &lt;rama&gt;</code>
+                <p>Crea una rama nueva y cambia a ella.</p>
+            </article>
+
+            <article class="command">
+                <h2>Unir una rama</h2>
+                <code>git merge &lt;rama&gt;</code>
+                <p>Integra los cambios de otra rama en la rama actual.</p>
+            </article>
+
+            <article class="command">
+                <h2>Descargar cambios</h2>
+                <code>git pull</code>
+                <p>Obtiene e integra los cambios del repositorio remoto.</p>
+            </article>
+
+            <article class="command">
+                <h2>Subir cambios</h2>
+                <code>git push</code>
+                <p>Envía los commits locales al repositorio remoto.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Proyecto final de Desarrollo Web</p>
+    </footer>
 </body>
 </html>
