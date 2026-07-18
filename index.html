@@ -44,6 +44,105 @@
             text-align: center;
         }
 
+        .workflow {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            border: 1px solid #d0d7de;
+            border-radius: 12px;
+            background-color: #ffffff;
+        }
+
+        .workflow h2,
+        .workflow > p {
+            text-align: center;
+        }
+
+        .workflow > p {
+            color: #57606a;
+        }
+
+        .flow {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 0;
+            margin: 1.5rem 0;
+        }
+
+        .flow-step {
+            position: relative;
+            flex: 1;
+            max-width: 180px;
+            padding: 1rem 0.75rem;
+            border: 2px solid #0969da;
+            border-radius: 8px;
+            text-align: center;
+            background-color: #ddf4ff;
+        }
+
+        .flow-step strong,
+        .flow-step code {
+            display: block;
+        }
+
+        .flow-step strong {
+            margin-bottom: 0.35rem;
+            color: #0550ae;
+        }
+
+        .flow-step code {
+            margin: 0;
+            padding: 0;
+            color: #24292f;
+            background: transparent;
+        }
+
+        .arrow {
+            display: flex;
+            min-width: 42px;
+            align-items: center;
+            justify-content: center;
+            color: #0969da;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .repeat-note {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 0.85rem;
+            border-left: 4px solid #1a7f37;
+            background-color: #dafbe1;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.25rem;
+            color: #57606a;
+            font-size: 0.9rem;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 0.35rem;
+            border-radius: 50%;
+        }
+
+        .dot.start { background-color: #8250df; }
+        .dot.daily { background-color: #0969da; }
+        .dot.remote { background-color: #1a7f37; }
+
+        .section-title {
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #d0d7de;
+        }
+
         .commands {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -51,6 +150,7 @@
         }
 
         .command {
+            position: relative;
             padding: 1.25rem;
             border: 1px solid #d0d7de;
             border-radius: 8px;
@@ -61,6 +161,25 @@
         .command h2 {
             margin: 0 0 0.75rem;
             font-size: 1.1rem;
+        }
+
+        .number {
+            display: inline-grid;
+            width: 30px;
+            height: 30px;
+            margin-right: 0.4rem;
+            place-items: center;
+            color: #ffffff;
+            font-size: 0.9rem;
+            background-color: #0969da;
+            border-radius: 50%;
+        }
+
+        .tip {
+            margin-top: 0.75rem !important;
+            padding-top: 0.75rem;
+            border-top: 1px dashed #d0d7de;
+            font-size: 0.9rem;
         }
 
         .command p {
@@ -84,6 +203,23 @@
             color: #57606a;
             text-align: center;
         }
+
+        @media (max-width: 720px) {
+            .flow {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .flow-step {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .arrow {
+                min-height: 42px;
+                transform: rotate(90deg);
+            }
+        }
     </style>
 </head>
 <body>
@@ -95,68 +231,130 @@
     <main>
         <section class="intro">
             <h2>Comandos básicos de Git</h2>
-            <p>Esta referencia reúne las instrucciones esenciales para trabajar con repositorios y controlar versiones.</p>
+            <p>Git guarda distintas versiones de tu proyecto. Piensa en cada <strong>commit</strong> como un punto de guardado al que puedes regresar.</p>
         </section>
+
+        <section class="workflow" aria-labelledby="workflow-title">
+            <h2 id="workflow-title">El ciclo de trabajo habitual</h2>
+            <p>Después de crear o descargar el repositorio, estos son los pasos que normalmente seguirás.</p>
+
+            <div class="flow" aria-label="Flujo desde revisar cambios hasta subirlos">
+                <div class="flow-step">
+                    <strong>1. Revisar</strong>
+                    <code>git status</code>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="flow-step">
+                    <strong>2. Preparar</strong>
+                    <code>git add .</code>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="flow-step">
+                    <strong>3. Guardar</strong>
+                    <code>git commit</code>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <div class="flow-step">
+                    <strong>4. Subir</strong>
+                    <code>git push</code>
+                </div>
+            </div>
+
+            <p class="repeat-note"><strong>Este ciclo se repite:</strong> editas archivos → revisas → preparas → guardas → subes. Antes de comenzar un nuevo trabajo, usa <code>git pull</code> para obtener los cambios del equipo.</p>
+
+            <div class="legend" aria-label="Leyenda del flujo">
+                <span><i class="dot start"></i>Configuración inicial</span>
+                <span><i class="dot daily"></i>Trabajo frecuente</span>
+                <span><i class="dot remote"></i>Conexión remota</span>
+            </div>
+        </section>
+
+        <h2 class="section-title">A. Preparar el proyecto (solo al inicio)</h2>
 
         <section class="commands" aria-label="Lista de comandos de Git">
             <article class="command">
-                <h2>Iniciar un repositorio</h2>
+                <h2><span class="number">1A</span>Iniciar un repositorio</h2>
                 <code>git init</code>
                 <p>Crea un nuevo repositorio de Git en la carpeta actual.</p>
+                <p class="tip"><strong>Úsalo cuando:</strong> el proyecto todavía no utiliza Git.</p>
             </article>
 
             <article class="command">
-                <h2>Clonar un repositorio</h2>
+                <h2><span class="number">1B</span>Clonar un repositorio</h2>
                 <code>git clone &lt;url&gt;</code>
                 <p>Descarga una copia de un repositorio remoto.</p>
+                <p class="tip"><strong>Importante:</strong> usa <em>init</em> o <em>clone</em>, no ambos.</p>
             </article>
+        </section>
+
+        <h2 class="section-title">B. Guardar cambios (ciclo principal)</h2>
+
+        <section class="commands" aria-label="Comandos del ciclo principal">
 
             <article class="command">
-                <h2>Consultar el estado</h2>
+                <h2><span class="number">2</span>Consultar el estado</h2>
                 <code>git status</code>
                 <p>Muestra los archivos modificados, preparados y pendientes.</p>
+                <p class="tip"><strong>Consejo:</strong> puedes usarlo en cualquier momento; no modifica nada.</p>
             </article>
 
             <article class="command">
-                <h2>Preparar cambios</h2>
+                <h2><span class="number">3</span>Preparar cambios</h2>
                 <code>git add .</code>
                 <p>Agrega todos los cambios al área de preparación.</p>
+                <p class="tip">Para agregar solo uno: <strong>git add archivo.html</strong>.</p>
             </article>
 
             <article class="command">
-                <h2>Guardar cambios</h2>
+                <h2><span class="number">4</span>Guardar cambios</h2>
                 <code>git commit -m "mensaje"</code>
                 <p>Crea un registro de los cambios preparados con una descripción.</p>
+                <p class="tip"><strong>Ejemplo:</strong> git commit -m "Agrega menú principal"</p>
             </article>
 
             <article class="command">
-                <h2>Ver el historial</h2>
+                <h2><span class="number">✓</span>Ver el historial</h2>
                 <code>git log --oneline</code>
                 <p>Muestra el historial de commits en formato resumido.</p>
+                <p class="tip">Es opcional y sirve para comprobar tus puntos de guardado.</p>
             </article>
+        </section>
+
+        <h2 class="section-title">C. Compartir el trabajo</h2>
+
+        <section class="commands" aria-label="Comandos para compartir cambios">
 
             <article class="command">
-                <h2>Trabajar con ramas</h2>
-                <code>git switch -c &lt;rama&gt;</code>
-                <p>Crea una rama nueva y cambia a ella.</p>
-            </article>
-
-            <article class="command">
-                <h2>Unir una rama</h2>
-                <code>git merge &lt;rama&gt;</code>
-                <p>Integra los cambios de otra rama en la rama actual.</p>
-            </article>
-
-            <article class="command">
-                <h2>Descargar cambios</h2>
+                <h2><span class="number">5</span>Descargar cambios</h2>
                 <code>git pull</code>
                 <p>Obtiene e integra los cambios del repositorio remoto.</p>
+                <p class="tip"><strong>Recomendado:</strong> úsalo antes de empezar y antes de subir.</p>
             </article>
 
             <article class="command">
-                <h2>Subir cambios</h2>
+                <h2><span class="number">6</span>Subir cambios</h2>
                 <code>git push</code>
                 <p>Envía los commits locales al repositorio remoto.</p>
+                <p class="tip">Solo sube cambios que ya fueron guardados con <em>commit</em>.</p>
+            </article>
+        </section>
+
+        <h2 class="section-title">D. Trabajar con ramas (cuando lo necesites)</h2>
+
+        <section class="commands" aria-label="Comandos para trabajar con ramas">
+
+            <article class="command">
+                <h2><span class="number">1</span>Crear una rama</h2>
+                <code>git switch -c &lt;rama&gt;</code>
+                <p>Crea una rama nueva y cambia a ella.</p>
+                <p class="tip">Una rama permite trabajar sin afectar la versión principal.</p>
+            </article>
+
+            <article class="command">
+                <h2><span class="number">2</span>Unir una rama</h2>
+                <code>git merge &lt;rama&gt;</code>
+                <p>Integra los cambios de otra rama en la rama actual.</p>
+                <p class="tip">Cambia primero a la rama que recibirá los cambios.</p>
             </article>
         </section>
     </main>
